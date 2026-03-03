@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام المخازن | السلف المؤقتة</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg modern-navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#" data-i18n="nav_brand">نظام المخازن</a>
+        
+        <button class="navbar-toggler" type="button" id="menuToggleBtn">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="bi bi-house-door me-1"></i> <span data-i18n="nav_add">إضافة مواد</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="warehouse.html">
+                        <i class="bi bi-box-seam me-1"></i> <span data-i18n="nav_warehouse">المخزن</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="records.html">
+                        <i class="bi bi-journal-text me-1"></i> <span data-i18n="nav_records">السجلات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="temporary.html">
+                        <i class="bi bi-clock-history me-1"></i> <span data-i18n="nav_temporary">السلف المؤقتة</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="analytics.html">
+                        <i class="bi bi-graph-up-arrow me-1"></i> <span data-i18n="nav_analytics">الإحصائيات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="settings.html">
+                        <i class="bi bi-gear me-1"></i> <span data-i18n="nav_settings">الإعدادات</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="d-flex border-top border-lg-0 pt-2 pt-lg-0 mt-2 mt-lg-0">
+                <button onclick="logoutUser()" class="btn btn-danger btn-sm w-100 w-lg-auto" data-i18n="nav_logout">
+                    <i class="bi bi-box-arrow-left"></i> تسجيل خروج
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+    <div class="container pb-5">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <h3 class="m-0" data-i18n="page_temp_title">سجل السلف المؤقتة</h3>
+            
+            </div>
+
+        <div class="card p-3 shadow-sm border-0 mb-4">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="text" id="searchTemp" class="form-control" data-i18n-ph="ph_search_temp" placeholder="بحث باسم المستفيد أو الهاتف...">
+            </div>
+        </div>
+
+        <div class="card p-3 p-md-4 shadow-sm border-0 mb-4 border-start border-warning border-4">
+            <h4 class="mb-3 text-warning-emphasis" data-i18n="header_active_loans">السلف النشطة (قيد الاستخدام)</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center">
+                    <thead class="table-light">
+                        <tr>
+                            <th data-i18n="th_date">التاريخ</th>
+                            <th data-i18n="th_product">المادة</th>
+                            <th data-i18n="lbl_referrer">من طرف من؟</th> 
+                            <th data-i18n="th_beneficiary">المستفيد</th>
+                            <th data-i18n="th_phone">الهاتف</th>
+                            <th data-i18n="th_due_date" style="min-width: 120px;">تاريخ الإرجاع</th> 
+                            <th data-i18n="lbl_authorized">المرخص</th>
+                            <th data-i18n="th_status">الحالة</th>
+                            <th data-i18n="th_actions">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activeLoansBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card p-3 p-md-4 shadow-sm border-0 border-start border-success border-4 mb-5">
+            <h4 class="mb-3 text-success-emphasis" data-i18n="header_returned_loans">السلف المرتجعة</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center text-muted">
+                    <thead class="table-light">
+                        <tr>
+                            <th data-i18n="th_date">التاريخ</th>
+                            <th data-i18n="th_product">المادة</th>
+                            <th data-i18n="lbl_referrer">من طرف من؟</th>
+                            <th data-i18n="th_beneficiary">المستفيد</th>
+                            <th data-i18n="th_phone">الهاتف</th>
+                            <th data-i18n="th_due_date">تاريخ الإرجاع</th> 
+                            <th data-i18n="lbl_authorized">المرخص</th>
+                            <th data-i18n="th_status">الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="returnedLoansBody"></tbody>
+                </table>
+            </div>
+            
+            <div class="text-center mt-3">
+                <button id="showMoreBtn" class="btn btn-outline-secondary btn-sm px-4" style="display: none;">
+                    <i class="bi bi-chevron-down"></i> <span data-i18n="btn_show_more">عرض المزيد</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="historyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold" id="historyModalTitle" data-i18n="history_modal_title">سجل المستفيد</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row text-center mb-4 g-2">
+                        <div class="col-6 col-md-3 border-end">
+                            <h3 class="fw-bold text-primary" id="histTotal">0</h3>
+                            <small class="text-muted" data-i18n="history_total">الكلي</small>
+                        </div>
+                        <div class="col-6 col-md-3 border-end">
+                            <h3 class="fw-bold text-warning" id="histActive">0</h3>
+                            <small class="text-muted" data-i18n="history_active">نشط</small>
+                        </div>
+                        <div class="col-6 col-md-3 border-end">
+                            <h3 class="fw-bold text-success" id="histReturned">0</h3>
+                            <small class="text-muted" data-i18n="history_returned">مرتجع</small>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <h3 class="fw-bold text-danger" id="histExpired">0</h3>
+                            <small class="text-muted" data-i18n="history_expired">متأخر</small>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover align-middle text-center">
+                            <thead class="table-light">
+                                <tr>
+                                    <th data-i18n="th_date">التاريخ</th>
+                                    <th data-i18n="th_product">المادة</th>
+                                    <th data-i18n="th_status">الحالة</th>
+                                    <th data-i18n="th_due_date">تاريخ الإرجاع</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary w-100 w-md-auto" data-bs-dismiss="modal" data-i18n="btn_cancel">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/mobile-menu.js"></script>
+    <script type="module" src="js/auth-guard.js"></script>
+    <script type="module" src="js/temporary.js"></script>
+    <script type="module" src="js/settings-manager.js"></script>
+</body>
+</html>

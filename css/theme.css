@@ -1,0 +1,408 @@
+/* css/theme.css */
+
+/* ===   (Color Palette) === */
+:root {
+    /* Light Theme */
+    --bg-light: #f1f5f9;
+    --card-light: #ffffff;
+    --text-primary-light: #1e293b;
+    --text-secondary-light: #64748b;
+    --border-light: #e2e8f0;
+    --input-bg-light: #ffffff;
+
+    /* Dark Theme (Slate / Midnight) */
+    --bg-dark: #0f172a;      /* خلفية الصفحة */
+    --card-dark: #1e293b;    /* خلفية البطاقات والقوائم */
+    --nav-bg-dark: rgba(30, 41, 59, 0.85); /* خلفية النافبار الزجاجية */
+    --text-primary-dark: #f1f5f9;
+    --text-secondary-dark: #94a3b8;
+    --border-dark: #334155;
+    --input-bg-dark: #0f172a;  
+    --accent-color: #38bdf8; /* لون أزرق سماوي فاتح */
+    --modal-bg-dark: #1e293b;
+    --table-stripe-dark: rgba(255, 255, 255, 0.05);
+}
+
+/* ===    === */
+body.dark-mode {
+    background-color: var(--bg-dark) !important;
+    color: var(--text-primary-dark) !important;
+    color-scheme: dark;
+}
+
+/* 1.  (Cards) */
+body.dark-mode .card {
+    background-color: var(--card-dark) !important;
+    border: 1px solid var(--border-dark) !important;
+    color: var(--text-primary-dark);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+/* 2.   (Tables) - إصلاح جذري للجداول */
+body.dark-mode .table {
+    --bs-table-bg: var(--card-dark);
+    --bs-table-color: var(--text-primary-dark);
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.05);
+    --bs-table-striped-color: var(--text-primary-dark);
+    --bs-table-active-bg: rgba(255, 255, 255, 0.1);
+    --bs-table-active-color: #fff;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.075);
+    --bs-table-hover-color: #fff;
+    
+    color: var(--text-primary-dark) !important;
+    border-color: var(--border-dark) !important;
+    background-color: var(--card-dark) !important; /* فرض الخلفية الداكنة */
+}
+
+/* فرض اللون الداكن على كل خلية (TD, TH) */
+body.dark-mode .table > :not(caption) > * > * {
+    background-color: var(--card-dark) !important; /* تغيير من transparent إلى لون الكارت */
+    color: var(--text-primary-dark) !important;
+    border-color: var(--border-dark) !important;
+    box-shadow: none !important;
+}
+
+/* رأس الجدول */
+body.dark-mode .table thead th {
+    background-color: #0f172a !important; /* لون أغمق قليلاً للرأس */
+    color: #fff !important;
+    border-bottom: 2px solid var(--border-dark) !important;
+}
+
+/* تأثير التحويم (Hover) للصفوف */
+body.dark-mode .table-hover > tbody > tr:hover > * {
+    background-color: rgba(56, 189, 248, 0.1) !important; /* لون سماوي شفاف عند التمرير */
+    color: #fff !important;
+}
+
+/* حاوية الجدول */
+body.dark-mode .table-responsive {
+    background-color: var(--card-dark) !important;
+    border: 1px solid var(--border-dark) !important;
+    border-radius: 12px;
+}
+
+/* 3. النصوص والعناوين */
+body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, 
+body.dark-mode h4, body.dark-mode h5, body.dark-mode h6,
+body.dark-mode .navbar-brand {
+    color: #ffffff !important;
+}
+
+body.dark-mode .text-muted {
+    color: var(--text-secondary-dark) !important;
+}
+
+body.dark-mode .text-dark {
+    color: #f1f5f9 !important;
+}
+
+/* 4. النماذج والإدخال (Inputs & Selects) */
+body.dark-mode .form-control, 
+body.dark-mode .form-select {
+    background-color: var(--input-bg-dark) !important;
+    border-color: var(--border-dark) !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .form-control:focus, 
+body.dark-mode .form-select:focus {
+    border-color: var(--accent-color) !important;
+    background-color: var(--input-bg-dark) !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 0.25rem rgba(56, 189, 248, 0.15) !important;
+}
+
+body.dark-mode option {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+}
+
+/* ==========================================================
+    5. إصلاح النافبار والقائمة المنسدلة (Slide Menu)
+   ========================================================== */
+
+/* الشريط العلوي العام */
+body.dark-mode .navbar,
+body.dark-mode .modern-navbar {
+    background: var(--nav-bg-dark) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+/* روابط القائمة */
+body.dark-mode .nav-link {
+    color: var(--text-secondary-dark) !important;
+}
+
+body.dark-mode .nav-link:hover {
+    color: #fff !important;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .nav-link.active {
+    background-color: rgba(56, 189, 248, 0.15);
+    color: var(--accent-color) !important;
+    box-shadow: none;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+body.dark-mode .navbar-toggler {
+    border-color: var(--border-dark);
+    background: rgba(255,255,255,0.05);
+}
+
+body.dark-mode .navbar-toggler-icon {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* >>>>> Slide Menu Fix (إصلاح القائمة في الموبايل) <<<<< */
+@media (max-width: 991px) {
+    /* جعل خلفية القائمة داكنة */
+    body.dark-mode .navbar-collapse {
+        background-color: var(--card-dark) !important;
+        border: 1px solid var(--border-dark);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    
+    /* روابط القائمة */
+    body.dark-mode .navbar-nav .nav-link {
+        color: var(--text-secondary-dark) !important;
+    }
+    
+    body.dark-mode .navbar-nav .nav-link:hover {
+        background-color: rgba(255,255,255,0.05);
+        color: #fff !important;
+    }
+
+    body.dark-mode .navbar-nav .nav-link.active {
+        background-color: rgba(56, 189, 248, 0.15) !important;
+        color: var(--accent-color) !important;
+    }
+}
+
+/* 6. SweetAlert */
+body.dark-mode div:where(.swal2-container) div:where(.swal2-popup) {
+    background: var(--card-dark) !important;
+    color: var(--text-primary-dark) !important;
+    border: 1px solid var(--border-dark);
+    border-radius: 20px !important;
+}
+
+body.dark-mode .swal2-title, body.dark-mode .swal2-content {
+    color: #fff !important;
+}
+
+body.dark-mode .swal2-input, body.dark-mode .swal2-select {
+    background: var(--bg-dark) !important; 
+    color: white !important;
+    border-color: var(--border-dark) !important;
+}
+
+/* 7. خلفيات العناصر المساعدة */
+body.dark-mode .bg-white {
+    background-color: var(--card-dark) !important;
+    color: var(--text-primary-dark) !important;
+}
+
+body.dark-mode .bg-light,
+body.dark-mode .bg-light-subtle,
+body.dark-mode .bg-body-tertiary {
+    background-color: var(--bg-dark) !important;
+    color: var(--text-primary-dark) !important;
+}
+
+/* ==========================================================
+    تصميم إدارة القوائم (MODAL & TABLES)
+   ========================================================== */
+
+/* النافذة المنبثقة (Modal) */
+body.dark-mode .modal-content {
+    background-color: var(--card-dark);
+    color: var(--text-primary-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 16px;
+}
+
+body.dark-mode .modal-header,
+body.dark-mode .modal-footer {
+    border-color: var(--border-dark) !important;
+    background-color: var(--card-dark) !important;
+}
+
+body.dark-mode .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* التبويبات (Tabs) */
+.nav-tabs .nav-link {
+    border: none;
+    color: #64748b;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+}
+
+.nav-tabs .nav-link:hover {
+    color: var(--accent-color);
+    background: transparent;
+    border-color: transparent;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--accent-color) !important;
+    background: transparent !important;
+    border-bottom: 3px solid var(--accent-color) !important;
+}
+
+body.dark-mode .nav-tabs .nav-link {
+    color: var(--text-secondary-dark);
+}
+body.dark-mode .nav-tabs .nav-link:hover {
+    color: #fff;
+}
+body.dark-mode .custom-tabs-container {
+    border-color: var(--border-dark) !important;
+    background-color: var(--card-dark) !important;
+}
+
+/* الجداول المخصصة في النوافذ (Custom Tables in Modals) */
+.custom-table thead th {
+    background-color: var(--accent-color) !important;
+    color: white !important;
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 1rem;
+}
+
+.custom-table tbody tr {
+    background-color: white;
+    transition: background-color 0.2s;
+}
+
+body.dark-mode .custom-table thead th {
+    background-color: #0f172a !important;
+    color: #fff !important;
+}
+
+body.dark-mode .custom-table tbody tr {
+    background-color: var(--card-dark) !important;
+    border-bottom: 1px solid var(--border-dark);
+}
+
+body.dark-mode .custom-table tbody tr:hover {
+    background-color: var(--border-dark) !important;
+}
+
+/* KPI Boxes */
+body.dark-mode .kpi-box {
+    background-color: var(--card-dark);
+    color: var(--text-primary-dark);
+    border: 1px solid var(--border-dark);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .list-group-item {
+    background-color: var(--card-dark);
+    border-color: var(--border-dark);
+    color: var(--text-primary-dark);
+}
+
+/* زر الإغلاق والنافذة */
+.custom-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 1.25rem 1.5rem;
+}
+
+.custom-modal-header .btn-close {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+}
+
+.custom-modal-header .btn-close:hover {
+    opacity: 1;
+    transform: translateY(-50%) rotate(90deg);
+}
+
+body.dark-mode .custom-modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.custom-modal-header .modal-title {
+    margin-left: 40px;
+    width: 100%;
+    text-align: right;
+}
+
+/* القائمة المنسدلة (Accordion) */
+body.dark-mode .accordion-item {
+    background-color: var(--card-dark);
+    color: var(--text-primary-dark);
+    border-color: var(--border-dark);
+}
+
+body.dark-mode .accordion-button {
+    background-color: var(--card-dark);
+    color: var(--text-primary-dark);
+    box-shadow: none;
+}
+
+body.dark-mode .accordion-button:not(.collapsed) {
+    background-color: rgba(56, 189, 248, 0.1); 
+    color: var(--accent-color);
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,.125);
+}
+
+body.dark-mode .accordion-button::after {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+body.dark-mode .accordion-body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary-dark);
+}
+
+body.dark-mode .accordion-body .table {
+    --bs-table-bg: transparent;
+    --bs-table-striped-bg: rgba(255,255,255, 0.05);
+    color: var(--text-primary-dark);
+}
+
+/* تنسيقات الأزرار */
+body.dark-mode .btn-outline-dark {
+    color: #f8f9fa;
+    border-color: rgba(248, 249, 250, 0.5);
+}
+
+body.dark-mode .btn-outline-dark:hover {
+    background-color: #f8f9fa;
+    color: #0f172a;
+    border-color: #f8f9fa;
+}
+
+body.dark-mode .btn-outline-danger {
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+}
+
+body.dark-mode .btn-outline-danger:hover {
+    background-color: #ff6b6b;
+    color: #fff;
+}
+
+body.dark-mode .btn small {
+    color: rgba(255, 255, 255, 0.7) !important;
+}

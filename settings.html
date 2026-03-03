@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات | نظام المخزون</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        @media (max-width: 768px) {
+            .mobile-dropdown-container { display: block; }
+            .desktop-tabs-container { display: none; }
+        }
+        @media (min-width: 769px) {
+            .mobile-dropdown-container { display: none; }
+            .desktop-tabs-container { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg modern-navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#" data-i18n="nav_brand">نظام المخزون</a>
+        
+        <button class="navbar-toggler" type="button" id="menuToggleBtn">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="bi bi-house-door me-1"></i> <span data-i18n="nav_add">إضافة</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="warehouse.html">
+                        <i class="bi bi-box-seam me-1"></i> <span data-i18n="nav_warehouse">المخزن</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="records.html">
+                        <i class="bi bi-journal-text me-1"></i> <span data-i18n="nav_records">السجلات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="temporary.html">
+                        <i class="bi bi-clock-history me-1"></i> <span data-i18n="nav_temporary">إعارة مؤقتة</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="analytics.html">
+                        <i class="bi bi-graph-up-arrow me-1"></i> <span data-i18n="nav_analytics">تحليلات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="settings.html">
+                        <i class="bi bi-gear me-1"></i> <span data-i18n="nav_settings">إعدادات</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="d-flex border-top border-lg-0 pt-2 pt-lg-0 mt-2 mt-lg-0">
+                <button onclick="logoutUser()" class="btn btn-danger btn-sm w-100 w-lg-auto" data-i18n="nav_logout">
+                    <i class="bi bi-box-arrow-left"></i> خروج
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <div class="card shadow-sm border-0 p-3 p-md-4">
+                    <h3 class="mb-4 border-bottom pb-3" data-i18n="settings_title">الإعدادات</h3>
+
+                    <div class="setting-item d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 gap-3 p-3 rounded bg-light-subtle border-0">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-translate fs-3 text-primary"></i>
+                            <div>
+                                <h5 class="mb-1 fw-bold" data-i18n="lang_title">اللغة</h5>
+                                <p class="text-muted small mb-0" data-i18n="lang_desc">تغيير لغة الواجهة (عربي / كردي)</p>
+                            </div>
+                        </div>
+                        <div class="btn-group lang-btn-group" role="group" dir="ltr">
+                            <input type="radio" class="btn-check" name="langOptions" id="langKu" autocomplete="off">
+                            <label class="btn btn-outline-primary px-4 fw-bold" for="langKu">کوردی</label>
+
+                            <input type="radio" class="btn-check" name="langOptions" id="langAr" autocomplete="off">
+                            <label class="btn btn-outline-primary px-4 fw-bold" for="langAr">عربي</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item d-flex justify-content-between align-items-center mb-4 p-3 rounded bg-light-subtle border-0">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-moon-stars fs-3 text-primary"></i>
+                            <div>
+                                <h5 class="mb-1 fw-bold" data-i18n="theme_title">المظهر</h5>
+                                <p class="text-muted small mb-0" data-i18n="theme_desc">الوضع الليلي / النهاري</p>
+                            </div>
+                        </div>
+                        <div class="form-check form-switch fs-3">
+                            <input class="form-check-input" type="checkbox" id="darkModeSwitch" style="cursor: pointer;">
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <h5 class="mb-3 fw-bold text-muted" data-i18n="system_mgmt_title">إدارة النظام</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-md-6">
+                            <button onclick="window.backupSystemData()" class="btn btn-outline-dark w-100 p-3 d-flex align-items-center gap-3 shadow-sm h-100">
+                                <i class="bi bi-cloud-arrow-up fs-2"></i>
+                                <div class="text-start">
+                                    <div class="fw-bold" data-i18n="btn_backup">نسخ احتياطي</div>
+                                    <small class="text-muted" data-i18n="backup_desc">حفظ نسخة من البيانات</small>
+                                </div>
+                            </button>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <button onclick="window.restoreSystemData()" class="btn btn-outline-danger w-100 p-3 d-flex align-items-center gap-3 shadow-sm h-100">
+                                <i class="bi bi-cloud-arrow-down fs-2"></i>
+                                <div class="text-start">
+                                    <div class="fw-bold" data-i18n="btn_restore">استعادة البيانات</div>
+                                    <small class="text-muted" data-i18n="restore_title">استرجاع نسخة سابقة</small>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-grid">
+                        <button class="btn btn-outline-primary p-4 d-flex justify-content-between align-items-center shadow-sm" 
+                                data-bs-toggle="modal" data-bs-target="#dataManagementModal">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="bi bi-database-gear fs-2"></i>
+                                <div class="text-start">
+                                    <h5 class="mb-1 fw-bold" data-i18n="data_mgmt_title">إدارة البيانات</h5>
+                                    <small class="text-muted" data-i18n="data_mgmt_desc">إضافة وتعديل القوائم</small>
+                                </div>
+                            </div>
+                            <i class="bi bi-chevron-left fs-4"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="dataManagementModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 overflow-hidden">
+                
+                <div class="modal-header custom-modal-header border-bottom">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-database-gear me-2"></i> <span data-i18n="data_mgmt_title">إدارة البيانات</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <div class="modal-body p-0">
+                    
+                    <div class="px-3 pt-3 border-bottom custom-tabs-container desktop-tabs-container">
+                        <ul class="nav nav-tabs card-header-tabs border-0" id="dataTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="products-tab" data-bs-toggle="tab" data-bs-target="#products-pane" type="button" role="tab" data-i18n="tab_products">أسماء المواد</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="sources-tab" data-bs-toggle="tab" data-bs-target="#sources-pane" type="button" role="tab" data-i18n="tab_sources">المصادر</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="participants-tab" data-bs-toggle="tab" data-bs-target="#participants-pane" type="button" role="tab" data-i18n="tab_participants">المشاركون</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="referrers-tab" data-bs-toggle="tab" data-bs-target="#referrers-pane" type="button" role="tab" data-i18n="tab_referrers">المعرفون</button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="px-3 pt-3 border-bottom mobile-dropdown-container bg-body-tertiary">
+                        <label class="form-label fw-bold mb-2 text-primary" data-i18n="data_mgmt_title">اختر القائمة:</label>
+                        <select class="form-select form-select-lg mb-3 border-primary shadow-sm" id="mobileTabSelect">
+                            <option value="products-pane" selected data-i18n="tab_products">أسماء المواد</option>
+                            <option value="sources-pane" data-i18n="tab_sources">المصادر</option>
+                            <option value="participants-pane" data-i18n="tab_participants">المشاركون</option>
+                            <option value="referrers-pane" data-i18n="tab_referrers">المعرفون</option>
+                        </select>
+                    </div>
+
+                    <div class="tab-content p-4 bg-body-tertiary" id="dataTabsContent">
+                        
+                        <div class="tab-pane fade show active" id="products-pane" role="tabpanel">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="text-muted m-0 fw-bold" data-i18n="list_products_title">قائمة المواد المعرفة</h6>
+                                <button class="btn btn-primary shadow-sm rounded-pill px-4" onclick="addNewItem('item_names')">
+                                    <i class="bi bi-plus-lg"></i> <span data-i18n="btn_add_new">إضافة جديد</span>
+                                </button>
+                            </div>
+                            <div class="table-responsive rounded-3 shadow-sm border">
+                                <table class="table table-hover align-middle text-center mb-0 custom-table">
+                                    <thead class="bg-primary text-white">
+                                        <tr>
+                                            <th class="py-3" data-i18n="col_name">الاسم</th>
+                                            <th class="py-3" style="width: 140px;" data-i18n="col_actions">إجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-item_names"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="sources-pane" role="tabpanel">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="text-muted m-0 fw-bold" data-i18n="list_sources_title">قائمة المصادر / المتبرعين</h6>
+                                <button class="btn btn-primary shadow-sm rounded-pill px-4" onclick="addNewItem('source_names')">
+                                    <i class="bi bi-plus-lg"></i> <span data-i18n="btn_add_new">إضافة جديد</span>
+                                </button>
+                            </div>
+                            <div class="table-responsive rounded-3 shadow-sm border">
+                                <table class="table table-hover align-middle text-center mb-0 custom-table">
+                                    <thead class="bg-primary text-white">
+                                        <tr>
+                                            <th class="py-3" data-i18n="col_name">الاسم</th>
+                                            <th class="py-3" style="width: 140px;" data-i18n="col_actions">إجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-source_names"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="participants-pane" role="tabpanel">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="text-muted m-0 fw-bold" data-i18n="list_participants_title">قائمة المشاركين</h6>
+                                <button class="btn btn-primary shadow-sm rounded-pill px-4" onclick="addNewItem('participant_names')">
+                                    <i class="bi bi-plus-lg"></i> <span data-i18n="btn_add_new">إضافة جديد</span>
+                                </button>
+                            </div>
+                            <div class="table-responsive rounded-3 shadow-sm border">
+                                <table class="table table-hover align-middle text-center mb-0 custom-table">
+                                    <thead class="bg-primary text-white">
+                                        <tr>
+                                            <th class="py-3" data-i18n="col_name">الاسم</th>
+                                            <th class="py-3" style="width: 140px;" data-i18n="col_actions">إجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-participant_names"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="referrers-pane" role="tabpanel">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="text-muted m-0 fw-bold" data-i18n="list_referrers_title">قائمة المعرفين (الكفلاء)</h6>
+                                <button class="btn btn-primary shadow-sm rounded-pill px-4" onclick="addNewItem('referrer_names')">
+                                    <i class="bi bi-plus-lg"></i> <span data-i18n="btn_add_new">إضافة جديد</span>
+                                </button>
+                            </div>
+                            <div class="table-responsive rounded-3 shadow-sm border">
+                                <table class="table table-hover align-middle text-center mb-0 custom-table">
+                                    <thead class="bg-primary text-white">
+                                        <tr>
+                                            <th class="py-3" data-i18n="col_name">الاسم</th>
+                                            <th class="py-3" style="width: 140px;" data-i18n="col_actions">إجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbody-referrer_names"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal" data-i18n="btn_cancel">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script type="module" src="js/auth-guard.js"></script>
+    <script type="module" src="js/settings-manager.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileSelect = document.getElementById('mobileTabSelect');
+            if(mobileSelect) {
+                mobileSelect.addEventListener('change', function() {
+                    const targetId = this.value;
+                    
+                    document.querySelectorAll('.tab-pane').forEach(el => {
+                        el.classList.remove('show', 'active');
+                    });
+                    const targetPane = document.getElementById(targetId);
+                    if(targetPane) targetPane.classList.add('show', 'active');
+
+                    const tabTrigger = document.querySelector(`button[data-bs-target="#${targetId}"]`);
+                    if(tabTrigger) {
+                        const tabInstance = new bootstrap.Tab(tabTrigger);
+                        tabInstance.show();
+                    }
+                });
+
+                const tabEls = document.querySelectorAll('button[data-bs-toggle="tab"]');
+                tabEls.forEach(tabEl => {
+                    tabEl.addEventListener('shown.bs.tab', function (event) {
+                        const targetId = event.target.getAttribute('data-bs-target').replace('#', '');
+                        mobileSelect.value = targetId;
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

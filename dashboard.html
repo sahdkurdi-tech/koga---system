@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | إدارة المخزون</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg modern-navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#" data-i18n="nav_brand">نظام المخزون</a>
+        
+        <button class="navbar-toggler" type="button" id="menuToggleBtn">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="dashboard.html">
+                        <i class="bi bi-house-door me-1"></i> <span data-i18n="nav_add">إضافة</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="warehouse.html">
+                        <i class="bi bi-box-seam me-1"></i> <span data-i18n="nav_warehouse">المخزن</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="records.html">
+                        <i class="bi bi-journal-text me-1"></i> <span data-i18n="nav_records">السجلات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="temporary.html">
+                        <i class="bi bi-clock-history me-1"></i> <span data-i18n="nav_temporary">إعارة مؤقتة</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="analytics.html">
+                        <i class="bi bi-graph-up-arrow me-1"></i> <span data-i18n="nav_analytics">تحليلات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="settings.html">
+                        <i class="bi bi-gear me-1"></i> <span data-i18n="nav_settings">إعدادات</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="d-flex border-top border-lg-0 pt-2 pt-lg-0 mt-2 mt-lg-0">
+                <button onclick="logoutUser()" class="btn btn-danger btn-sm w-100 w-lg-auto" data-i18n="nav_logout">
+                    <i class="bi bi-box-arrow-left"></i> خروج
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="card p-4 shadow-sm border-0 animate__animated animate__fadeInUp">
+        <h3 class="mb-4 text-center text-md-start fw-bold text-primary" data-i18n="dash_title">لوحة الإضافة السريعة</h3>
+        <form id="addProductForm">
+            <div class="row g-4">
+                
+                <div class="col-12 col-md-6">
+                    <label data-i18n="lbl_name" class="form-label fw-bold text-muted small">اسم المادة</label>
+                    <select id="name" class="form-select" required>
+                        <option value="" selected disabled data-i18n="opt_select_product">اختر المادة...</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label data-i18n="lbl_warehouse" class="form-label fw-bold text-muted small">المخزن</label>
+                    <select id="warehouse" class="form-select" required>
+                        <option value="" selected disabled data-i18n="lbl_warehouse">اختر المخزن</option>
+                        <option value="warehouse_1" data-i18n="opt_warehouse_1">المخزن 1</option>
+                        <option value="warehouse_2" data-i18n="opt_warehouse_2">المخزن 2</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label data-i18n="lbl_qty" class="form-label fw-bold text-muted small">الكمية</label>
+                    <input type="number" id="quantity" class="form-control" value="1" min="1" required>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label data-i18n="lbl_status" class="form-label fw-bold text-muted small">الحالة</label>
+                    <select id="status" class="form-select">
+                        <option value="new" data-i18n="opt_new">جديد</option>
+                        <option value="used" data-i18n="opt_used">مستخدم</option>
+                    </select>
+                </div>
+                
+                <div class="col-12 col-md-6">
+                    <label data-i18n="lbl_source" class="form-label fw-bold text-muted small">المصدر / المتبرع</label>
+                    <select id="source" class="form-select" required>
+                        <option value="" selected disabled data-i18n="opt_select_source">اختر المصدر...</option>
+                    </select>
+                </div>
+
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold rounded-pill shadow-sm" data-i18n="btn_add">
+                        <i class="bi bi-plus-lg me-2"></i> إضافة للمخزن
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/mobile-menu.js"></script>
+<script type="module" src="js/auth-guard.js"></script>
+<script type="module" src="js/dashboard.js"></script>
+<script type="module" src="js/settings-manager.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جرد المخزن | نظام المخزون</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @media print {
+            .no-print, .navbar, .btn, .input-group, form, select, input { display: none !important; }
+            .card { border: none !important; box-shadow: none !important; }
+            .table-responsive { overflow: visible !important; }
+            body { background-color: white !important; }
+            .action-col { display: none !important; }
+            .print-header { display: block !important; text-align: center; margin-bottom: 20px; }
+        }
+        .print-header { display: none; }
+        .dropdown-item { padding: 8px 12px; border-radius: 6px; transition: all 0.2s; }
+        .dropdown-item:hover { transform: translateX(-3px); }
+    </style>
+</head>
+<body>
+
+    <div class="print-header">
+        <h2 data-i18n="ware_title">جرد المخزن</h2>
+        <p><span id="printDate"></span></p>
+    </div>
+
+<nav class="navbar navbar-expand-lg modern-navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#" data-i18n="nav_brand">نظام المخزون</a>
+        
+        <button class="navbar-toggler" type="button" id="menuToggleBtn">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="bi bi-house-door me-1"></i> <span data-i18n="nav_add">إضافة</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="warehouse.html">
+                        <i class="bi bi-box-seam me-1"></i> <span data-i18n="nav_warehouse">المخزن</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="records.html">
+                        <i class="bi bi-journal-text me-1"></i> <span data-i18n="nav_records">السجلات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="temporary.html">
+                        <i class="bi bi-clock-history me-1"></i> <span data-i18n="nav_temporary">إعارة مؤقتة</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="analytics.html">
+                        <i class="bi bi-graph-up-arrow me-1"></i> <span data-i18n="nav_analytics">تحليلات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="settings.html">
+                        <i class="bi bi-gear me-1"></i> <span data-i18n="nav_settings">إعدادات</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="d-flex border-top border-lg-0 pt-2 pt-lg-0 mt-2 mt-lg-0">
+                <button onclick="logoutUser()" class="btn btn-danger btn-sm w-100 w-lg-auto" data-i18n="nav_logout">
+                    <i class="bi bi-box-arrow-left"></i> خروج
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+    <div class="container pb-5">
+        <div class="card p-3 p-md-4 shadow-sm border-0">
+            
+            <div class="d-flex justify-content-between align-items-center mb-4 no-print flex-wrap gap-2">
+                <h3 class="m-0" data-i18n="ware_title">جرد المخزن</h3>
+                <div class="d-flex gap-2 align-items-center w-100 w-md-auto justify-content-md-end mt-2 mt-md-0">
+                    
+                    <button onclick="window.print()" class="btn btn-secondary flex-grow-1 flex-md-grow-0">
+                        <i class="bi bi-printer"></i> <span data-i18n="btn_print">طباعة</span>
+                    </button>
+                    
+                    <button onclick="exportToPDF()" class="btn btn-success flex-grow-1 flex-md-grow-0" style="background-color: #25D366; border-color: #25D366;">
+                        <i class="bi bi-file-earmark-pdf"></i> <span data-i18n="btn_pdf">تصدير PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-2 mb-3 no-print">
+                <div class="col-12 col-md-3">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" id="searchInput" class="form-control" data-i18n-ph="ph_search" placeholder="بحث (الاسم، المصدر)...">
+                    </div>
+                </div>
+                
+                <div class="col-6 col-md-3">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                        <input type="date" id="dateFilter" class="form-control">
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <select id="warehouseFilter" class="form-select">
+                        <option value="all" data-i18n="opt_all_warehouses">كل المخازن</option>
+                        <option value="warehouse_1" data-i18n="opt_warehouse_1">مخزن 1</option>
+                        <option value="warehouse_2" data-i18n="opt_warehouse_2">مخزن 2</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <select id="statusFilter" class="form-select">
+                        <option value="all" data-i18n="opt_all_status">كل الحالات</option>
+                        <option value="new" data-i18n="opt_new">جديد</option>
+                        <option value="used" data-i18n="opt_used">مستخدم</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="min-height: 400px;" id="inventoryTableContainer">
+                <table class="table table-hover align-middle text-center border">
+                    <thead class="table-light">
+                        <tr>
+                            <th data-i18n="th_date_added">تاريخ الإضافة</th>
+                            <th data-i18n="th_product">المادة</th>
+                            <th data-i18n="th_warehouse">المخزن</th> 
+                            <th data-i18n="th_source">المصدر</th>
+                            <th data-i18n="th_qty">العدد</th>
+                            <th data-i18n="th_status">الحالة</th>
+                            <th class="action-col" style="width: 80px;" data-i18n="th_actions">إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody">
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="loadMoreContainer" class="text-center mt-3 no-print" style="display: none;">
+                <button id="btnLoadMore" class="btn btn-outline-primary px-5 py-2 fw-bold">
+                    <i class="bi bi-chevron-down"></i> <span data-i18n="btn_show_more">عرض المزيد</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('printDate').innerText = new Date().toLocaleDateString('ar-EG');
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/mobile-menu.js"></script>
+    <script type="module" src="js/auth-guard.js"></script>
+    <script type="module" src="js/warehouse.js"></script>
+    <script type="module" src="js/settings-manager.js"></script>
+</body>
+</html>

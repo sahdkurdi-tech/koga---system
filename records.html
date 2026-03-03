@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل الحركات | نظام المخزون</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        @media print {
+            .no-print, .navbar, .btn, .input-group, form, select, input { display: none !important; }
+            .card { border: none !important; box-shadow: none !important; }
+            .table-responsive { overflow: visible !important; }
+            body { background-color: white !important; }
+            .print-header { display: block !important; text-align: center; margin-bottom: 20px; }
+        }
+        .print-header { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="print-header">
+        <h2 data-i18n="page_title">سجل الحركات</h2>
+        <p><span id="printDate"></span></p>
+    </div>
+
+<nav class="navbar navbar-expand-lg modern-navbar">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#" data-i18n="nav_brand">نظام المخزون</a>
+        
+        <button class="navbar-toggler" type="button" id="menuToggleBtn">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="bi bi-house-door me-1"></i> <span data-i18n="nav_add">إضافة</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="warehouse.html">
+                        <i class="bi bi-box-seam me-1"></i> <span data-i18n="nav_warehouse">المخزن</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="records.html">
+                        <i class="bi bi-journal-text me-1"></i> <span data-i18n="nav_records">السجلات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="temporary.html">
+                        <i class="bi bi-clock-history me-1"></i> <span data-i18n="nav_temporary">إعارة مؤقتة</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="analytics.html">
+                        <i class="bi bi-graph-up-arrow me-1"></i> <span data-i18n="nav_analytics">تحليلات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="settings.html">
+                        <i class="bi bi-gear me-1"></i> <span data-i18n="nav_settings">إعدادات</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="d-flex border-top border-lg-0 pt-2 pt-lg-0 mt-2 mt-lg-0">
+                <button onclick="logoutUser()" class="btn btn-danger btn-sm w-100 w-lg-auto" data-i18n="nav_logout">
+                    <i class="bi bi-box-arrow-left"></i> خروج
+                </button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+    <div class="container pb-5">
+        
+        <div class="row g-3 mb-4 no-print">
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card bg-primary text-white p-3 shadow-sm border-0 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0 opacity-75" data-i18n="stat_transactions">إجمالي الحركات</h6>
+                            <h3 class="fw-bold mt-2" id="totalTransactions">0</h3>
+                        </div>
+                        <i class="bi bi-list-check fs-1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card bg-success text-white p-3 shadow-sm border-0 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0 opacity-75" data-i18n="stat_items">إجمالي المواد</h6>
+                            <h3 class="fw-bold mt-2" id="totalItems">0</h3>
+                        </div>
+                        <i class="bi bi-box-seam fs-1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-12 col-lg-4">
+                <div class="card bg-info text-white p-3 shadow-sm border-0 h-100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-0 opacity-75" data-i18n="stat_last">آخر تحديث</h6>
+                            <h5 class="fw-bold mt-2" id="lastTransactionTime">-</h5>
+                        </div>
+                        <i class="bi bi-clock-history fs-1 opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-3 p-md-4 shadow-sm border-0">
+            <div class="d-flex justify-content-between align-items-center mb-4 no-print flex-wrap gap-2">
+                <div>
+                    <h3 class="mb-1" data-i18n="page_title">سجل الحركات</h3>
+                    <p class="text-muted small mb-0" data-i18n="page_subtitle">سجل التبرعات والمخرجات.</p>
+                </div>
+                
+                <div class="d-flex gap-2 align-items-center w-100 w-md-auto justify-content-md-end mt-2 mt-md-0">
+                    
+                    <button onclick="exportToExcel()" class="btn btn-success flex-grow-1 flex-md-grow-0">
+                        <i class="bi bi-file-earmark-excel"></i> <span data-i18n="btn_excel">Excel</span>
+                    </button>
+
+                    <button onclick="window.print()" class="btn btn-secondary flex-grow-1 flex-md-grow-0">
+                        <i class="bi bi-printer"></i> <span data-i18n="btn_print">طباعة</span>
+                    </button>
+                    
+                    <button onclick="exportToPDF()" class="btn btn-success flex-grow-1 flex-md-grow-0" style="background-color: #25D366; border-color: #25D366;">
+                        <i class="bi bi-file-earmark-pdf"></i> <span data-i18n="btn_pdf">تصدير PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-2 mb-3 no-print">
+                <div class="col-12 col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" id="searchRecord" class="form-control" data-i18n-ph="ph_search" placeholder="بحث (الاسم، المصدر)...">
+                    </div>
+                </div>
+                <div class="col-12 col-md-8">
+                    <div class="d-flex flex-wrap gap-2 justify-content-lg-end align-items-end">
+                        <div class="flex-grow-1 flex-md-grow-0">
+                            <label class="small text-muted" data-i18n="filter_from">من:</label>
+                            <input type="date" id="startDate" class="form-control form-control-sm">
+                        </div>
+                        <div class="flex-grow-1 flex-md-grow-0">
+                            <label class="small text-muted" data-i18n="filter_to">إلى:</label>
+                            <input type="date" id="endDate" class="form-control form-control-sm">
+                        </div>
+                        <div>
+                            <button id="filterBtn" class="btn btn-primary btn-sm"><i class="bi bi-filter"></i></button>
+                            <button id="resetBtn" class="btn btn-outline-secondary btn-sm" data-i18n="btn_reset">إعادة تعيين</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-2 justify-content-between align-items-center no-print">
+                <div class="d-flex gap-2 flex-grow-1 flex-wrap" style="max-width: 100%;">
+                    <select id="warehouseFilter" class="form-select" style="width: auto; min-width: 110px;">
+                        <option value="all" data-i18n="opt_all_warehouses">كل المخازن</option>
+                        <option value="warehouse_1" data-i18n="opt_warehouse_1">مخزن 1</option>
+                        <option value="warehouse_2" data-i18n="opt_warehouse_2">مخزن 2</option>
+                    </select>
+
+                    <select id="sourceFilter" class="form-select" style="width: auto; min-width: 110px;">
+                        <option value="all" data-i18n="opt_all_sources">كل المصادر</option>
+                    </select>
+
+                    <select id="participantFilter" class="form-select" style="width: auto; min-width: 110px;">
+                        <option value="all" data-i18n="opt_all_participants">كل المستفيدين</option>
+                    </select>
+
+                    <select id="statusFilter" class="form-select" style="width: auto; min-width: 110px;">
+                        <option value="all" data-i18n="opt_all_status">كل الحالات</option>
+                        <option value="new" data-i18n="opt_new">جديد</option>
+                        <option value="used" data-i18n="opt_used">مستخدم</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="selectionStats" class="d-flex flex-wrap gap-2 mb-3"></div>
+
+            <div class="table-responsive" style="min-height: 400px;" id="printableTable">
+                <table class="table table-hover align-middle text-center" id="recordsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th data-i18n="th_type">النوع</th>
+                            <th data-i18n="th_product">المادة</th>
+                            <th data-i18n="th_warehouse">المخزن</th> 
+                            <th data-i18n="th_source">المصدر</th>
+                            <th data-i18n="lbl_recipient">المستلم (الجهة)</th>
+                            <th data-i18n="lbl_participants">المشاركون</th>
+                            <th data-i18n="th_status">الحالة</th>
+                            <th data-i18n="th_qty">العدد</th>
+                            <th data-i18n="th_date">التاريخ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTableBody">
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="loadMoreContainer" class="text-center mt-3 no-print" style="display: none;">
+                <button id="btnLoadMore" class="btn btn-outline-primary px-5 py-2 fw-bold">
+                    <i class="bi bi-chevron-down"></i> <span data-i18n="btn_show_more">عرض المزيد</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('printDate').innerText = new Date().toLocaleDateString('ar-EG');
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script type="module" src="js/auth-guard.js"></script>
+    <script type="module" src="js/records.js"></script>
+    <script type="module" src="js/settings-manager.js"></script>
+</body>
+</html>
