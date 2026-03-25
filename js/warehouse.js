@@ -32,6 +32,31 @@ function getCurrentLang() {
     return localStorage.getItem('appLang') || 'ar';
 }
 
+// دەرخستنی پەنجەرەی بچووک و زیادکردنی ڕاستەوخۆ بۆ فرە هەڵبژاردنەکان (بۆ ئەوەی لێرەش کار بکات)
+window.addTempOption = async function(collectionName, inputId, containerId, checkboxClass) {
+    const input = document.getElementById(inputId);
+    const name = input.value.trim();
+    if (!name) return;
+
+    try {
+        await addDoc(collection(db, collectionName), { name: name });
+        const container = document.getElementById(containerId);
+        const newHtml = `
+            <div class="d-flex align-items-center border-bottom px-2 py-2 bg-light" 
+                 style="cursor: pointer; direction: rtl; gap: 8px;" 
+                 onclick="const cb = this.querySelector('input'); cb.checked = !cb.checked;">
+                <input type="checkbox" class="form-check-input m-0 ${checkboxClass}" value="${name}" checked 
+                       style="cursor: pointer;" onclick="event.stopPropagation()">
+                <span class="flex-grow-1 user-select-none text-end fs-6 fw-bold text-success">${name}</span>
+            </div>`;
+        container.insertAdjacentHTML('afterbegin', newHtml);
+        input.value = '';
+        input.parentElement.classList.add('d-none');
+    } catch (error) {
+        console.error("Error adding option:", error);
+    }
+};
+
 // ==========================================
 // 1. Pagination & Loading
 // ==========================================
@@ -288,7 +313,7 @@ tableBody.addEventListener('click', (e) => {
         showDonateModal(productData);
     }
     else if (btn.classList.contains('temp-btn')) {
-        const productData = { id, name, currentQty: qty, status, source }; // تم تمرير المصدر
+        const productData = { id, name, currentQty: qty, status, source }; 
         handleTempLoan(productData);
     }
     else if (btn.classList.contains('edit-btn')) {
@@ -339,7 +364,7 @@ const showDonateModal = async (productData, defaultValues = {}) => {
     const defRecipient = defaultValues.recipient || "";
     const defParticipants = defaultValues.participants || [];
 
-    let participantsHTML = `<div class="border rounded participant-list-container" style="max-height: 150px; overflow-y: auto;">`;
+    let participantsHTML = `<div id="donate-participant-list-container" class="border rounded participant-list-container" style="max-height: 150px; overflow-y: auto;">`;
     try {
         const partsRef = collection(db, "participant_names");
         const qParts = query(partsRef, orderBy("name"));
@@ -357,8 +382,8 @@ const showDonateModal = async (productData, defaultValues = {}) => {
                 <div class="d-flex align-items-center border-bottom px-2 py-2" 
                      style="cursor: pointer; direction: rtl; gap: 8px;" 
                      onclick="const cb = this.querySelector('input'); cb.checked = !cb.checked;">
-                    <input type="checkbox" class="participant-checkbox" value="${pName}" ${isChecked} 
-                           style="width: 18px; height: 18px; cursor: pointer;" onclick="event.stopPropagation()">
+                    <input type="checkbox" class="form-check-input m-0 donate-participant-checkbox" value="${pName}" ${isChecked} 
+                           style="cursor: pointer;" onclick="event.stopPropagation()">
                     <span class="flex-grow-1 user-select-none text-end fs-6">${pName}</span>
                 </div>`;
         });
@@ -379,7 +404,16 @@ const showDonateModal = async (productData, defaultValues = {}) => {
             <div class="text-end mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                     <label class="fw-bold mb-0 small">${t["lbl_participants"] || "المشاركون"}</label>
-                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" onclick="document.getElementById('new-donate-participant-div').classList.toggle('d-none')">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+                <div id="new-donate-participant-div" class="d-none d-flex gap-1 mb-2">
+                     <input type="text" id="new-donate-participant-input" class="form-control form-control-sm" placeholder="اسم جديد / ناوی نوێ...">
+                     <button type="button" class="btn btn-sm btn-success px-3" onclick="window.addTempOption('participant_names', 'new-donate-participant-input', 'donate-participant-list-container', 'donate-participant-checkbox')">
+                         <i class="bi bi-check-lg"></i>
+                     </button>
+                </div>
                 ${participantsHTML}
             </div>
         `,
@@ -390,7 +424,7 @@ const showDonateModal = async (productData, defaultValues = {}) => {
         preConfirm: () => {
             const qty = document.getElementById('swal-qty').value;
             const recipient = document.getElementById('swal-recipient').value;
-            const participants = Array.from(document.querySelectorAll('.participant-checkbox:checked')).map(cb => cb.value);
+            const participants = Array.from(document.querySelectorAll('.donate-participant-checkbox:checked')).map(cb => cb.value);
 
             if (!qty || qty <= 0 || qty > currentQty) { 
                 Swal.showValidationMessage(`الكمية غير صالحة (1-${currentQty})`);
@@ -434,7 +468,7 @@ const showDonateModal = async (productData, defaultValues = {}) => {
 const handleTempLoan = async (productData, defaultValues = {}) => {
     const lang = getCurrentLang();
     const t = translations[lang];
-    const { id, name, currentQty, source } = productData; // استلام المصدر
+    const { id, name, currentQty, source } = productData;
 
     const defBeneficiary = defaultValues.beneficiary || "";
     const defPhone = defaultValues.phone || "";
@@ -446,7 +480,7 @@ const handleTempLoan = async (productData, defaultValues = {}) => {
     const selectedReferrers = defReferrer ? defReferrer.split(',').map(s => s.trim()) : [];
     const selectedAuths = defAuthorized ? defAuthorized.split(',').map(s => s.trim()) : [];
 
-    let authListHTML = `<div class="border rounded participant-list-container" style="max-height: 150px; overflow-y: auto;">`;
+    let authListHTML = `<div id="auth-list-container" class="border rounded participant-list-container" style="max-height: 150px; overflow-y: auto;">`;
     try {
         const snapshot = await getDocs(query(collection(db, "participant_names"), orderBy("name")));
         snapshot.forEach(doc => { 
@@ -464,7 +498,7 @@ const handleTempLoan = async (productData, defaultValues = {}) => {
     } catch (e) { console.error(e); }
     authListHTML += `</div>`;
 
-    let referrerListHTML = `<div class="border rounded participant-list-container" style="max-height: 150px; overflow-y: auto;">`;
+    let referrerListHTML = `<div id="referrer-list-container" class="border rounded participant-list-container" style="max-height: 150px; overflow-y: auto;">`;
     try {
         const refSnapshot = await getDocs(query(collection(db, "referrer_names"), orderBy("name")));
         refSnapshot.forEach(doc => {
@@ -486,35 +520,53 @@ const handleTempLoan = async (productData, defaultValues = {}) => {
         title: `${t["temp_title"] || "سلفة مؤقتة"}: ${name}`,
         html: `
             <div class="text-end mb-2">
-                <label class="fw-bold small">${t["lbl_full_name"]}</label>
+                <label class="fw-bold small">${t["lbl_full_name"] || "الاسم الكامل"}</label>
                 <input id="swal-fullname" class="form-control form-control-sm" value="${defBeneficiary}">
             </div>
             <div class="row g-2">
                 <div class="col-6 text-end mb-2">
-                    <label class="fw-bold small">${t["lbl_phone"]}</label>
+                    <label class="fw-bold small">${t["lbl_phone"] || "رقم الهاتف"}</label>
                     <input id="swal-phone" type="number" class="form-control form-control-sm" value="${defPhone}">
                 </div>
                 <div class="col-6 text-end mb-2">
-                    <label class="fw-bold small">${t["lbl_national_id"]}</label>
+                    <label class="fw-bold small">${t["lbl_national_id"] || "رقم الهوية"}</label>
                     <input id="swal-national-id" class="form-control form-control-sm" value="${defNationalId}">
                 </div>
             </div>
             <div class="text-end mb-2">
-                <label class="fw-bold small">${t["lbl_address"]}</label>
+                <label class="fw-bold small">${t["lbl_address"] || "العنوان"}</label>
                 <input id="swal-address" class="form-control form-control-sm" value="${defAddress}">
             </div>
 
             <div class="text-end mb-2">
                 <div class="d-flex justify-content-between align-items-center mb-1">
-                    <label class="fw-bold small">${t["lbl_referrer"]}</label>
-                    </div>
+                    <label class="fw-bold small">${t["lbl_referrer"] || "من طرف من؟"}</label>
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" onclick="document.getElementById('new-referrer-div').classList.toggle('d-none')">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+                <div id="new-referrer-div" class="d-none d-flex gap-1 mb-2">
+                     <input type="text" id="new-referrer-input" class="form-control form-control-sm" placeholder="اسم جديد / ناوی نوێ...">
+                     <button type="button" class="btn btn-sm btn-success px-3" onclick="window.addTempOption('referrer_names', 'new-referrer-input', 'referrer-list-container', 'referrer-checkbox')">
+                         <i class="bi bi-check-lg"></i>
+                     </button>
+                </div>
                 ${referrerListHTML}
             </div>
             
             <div class="text-end mb-2">
                 <div class="d-flex justify-content-between align-items-center mb-1">
-                    <label class="fw-bold small">${t["lbl_authorized"]}</label>
-                    </div>
+                    <label class="fw-bold small">${t["lbl_authorized"] || "المرخص"}</label>
+                    <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" onclick="document.getElementById('new-auth-div').classList.toggle('d-none')">
+                        <i class="bi bi-plus-lg"></i>
+                    </button>
+                </div>
+                <div id="new-auth-div" class="d-none d-flex gap-1 mb-2">
+                     <input type="text" id="new-auth-input" class="form-control form-control-sm" placeholder="اسم جديد / ناوی نوێ...">
+                     <button type="button" class="btn btn-sm btn-success px-3" onclick="window.addTempOption('participant_names', 'new-auth-input', 'auth-list-container', 'auth-checkbox')">
+                         <i class="bi bi-check-lg"></i>
+                     </button>
+                </div>
                 ${authListHTML}
             </div>
         `,
@@ -550,7 +602,7 @@ const handleTempLoan = async (productData, defaultValues = {}) => {
                 await addDoc(collection(db, "transactions"), {
                     productId: id, productName: name, quantity: 1, type: 'temporary', loanStatus: 'active',
                     dueDate: Timestamp.fromDate(nextMonth), ...formValues, date: Timestamp.now(),
-                    source: source || "" // حفظ المصدر هنا
+                    source: source || "" 
                 });
                 updateLocalProduct(id, { quantity: currentQty - 1 });
                 Swal.fire(t["swal_success"], t["msg_saved"], 'success');
