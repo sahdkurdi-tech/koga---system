@@ -70,14 +70,22 @@
                 
                 <div class="col-12 col-md-6">
                     <label data-i18n="lbl_name" class="form-label fw-bold text-muted small">اسم المادة</label>
-                    <select id="name" class="form-select" required>
-                        <option value="" selected disabled data-i18n="opt_select_product">اختر المادة...</option>
-                    </select>
+                    <div class="input-group shadow-sm" style="border-radius: 10px; overflow: hidden;">
+                        <select id="name" class="form-select border-0" required style="box-shadow: none;">
+                            <option value="" selected disabled data-i18n="opt_select_product">اختر المادة...</option>
+                        </select>
+                        <button type="button" class="btn btn-primary px-3" id="btnAddNewProduct" title="إضافة مادة جديدة">
+                            <i class="bi bi-plus-lg"></i>
+                        </button>
+                        <button type="button" class="btn btn-danger px-3 bg-opacity-75" id="btnDeleteProduct" title="حذف المادة المحددة">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="col-12 col-md-6">
                     <label data-i18n="lbl_warehouse" class="form-label fw-bold text-muted small">المخزن</label>
-                    <select id="warehouse" class="form-select" required>
+                    <select id="warehouse" class="form-select shadow-sm" required>
                         <option value="" selected disabled data-i18n="lbl_warehouse">اختر المخزن</option>
                         <option value="warehouse_1" data-i18n="opt_warehouse_1">المخزن 1</option>
                         <option value="warehouse_2" data-i18n="opt_warehouse_2">المخزن 2</option>
@@ -86,12 +94,12 @@
 
                 <div class="col-12 col-md-6">
                     <label data-i18n="lbl_qty" class="form-label fw-bold text-muted small">الكمية</label>
-                    <input type="number" id="quantity" class="form-control" value="1" min="1" required>
+                    <input type="number" id="quantity" class="form-control shadow-sm" value="1" min="1" required>
                 </div>
 
                 <div class="col-12 col-md-6">
                     <label data-i18n="lbl_status" class="form-label fw-bold text-muted small">الحالة</label>
-                    <select id="status" class="form-select">
+                    <select id="status" class="form-select shadow-sm">
                         <option value="new" data-i18n="opt_new">جديد</option>
                         <option value="used" data-i18n="opt_used">مستخدم</option>
                     </select>
@@ -99,9 +107,17 @@
                 
                 <div class="col-12 col-md-6">
                     <label data-i18n="lbl_source" class="form-label fw-bold text-muted small">المصدر / المتبرع</label>
-                    <select id="source" class="form-select" required>
-                        <option value="" selected disabled data-i18n="opt_select_source">اختر المصدر...</option>
-                    </select>
+                    <div class="input-group shadow-sm" style="border-radius: 10px; overflow: hidden;">
+                        <select id="source" class="form-select border-0" required style="box-shadow: none;">
+                            <option value="" selected disabled data-i18n="opt_select_source">اختر المصدر...</option>
+                        </select>
+                        <button type="button" class="btn btn-primary px-3" id="btnAddNewSource" title="إضافة مصدر جديد">
+                            <i class="bi bi-plus-lg"></i>
+                        </button>
+                        <button type="button" class="btn btn-danger px-3 bg-opacity-75" id="btnDeleteSource" title="حذف المصدر المحدد">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="col-12 mt-4">
